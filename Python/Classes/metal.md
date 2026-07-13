@@ -46,7 +46,7 @@ metal = Model()
 | MassModeling | int | Mass modeling option (for compatibility with PIPESTRESS - field TITL/BL) |
 | BranchModeling | TeeModeling | Determines how branches are modeled |
 | BranchForcesAtSurface | bool | True if the branch forces and moments are taken at run surface (when allowed by the calculation code) |
-| ThermalCyclesPerElement | bool | True if the equivalent number of cycles and stress reduction factor are determined at every point, otherwise the mainimum stress reduction factor is used at all points |
+| ThermalCyclesPerElement | bool | True if the equivalent number of cycles and stress reduction factor are determined at every point, otherwise the maximum stress reduction factor is used at all points |
 | TrueTransientRange | bool | True if the true range of the thermal gradient stress is calculated, otherwise the range of the thermal gradient stress is determined using the sign entered in the thermal case |
 | AlternativeKe | bool | If true, use Ke.meca for mechanical stresses and Ke.ther for thermal stresses as per paragraph B 3653.6 a) (RCC-M only) |
 | Average3Sm | bool | If true, the average value of 3Sm for the load set pair is used in absence of mechanical loads, otherwise the lowest value of 3Sm is used (ASME only) |

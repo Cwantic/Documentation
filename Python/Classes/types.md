@@ -1517,7 +1517,9 @@ Type of transient
 
 * Units
 
-TO DO
+Class of unit system
+
+The following unit systems are currently supported : Metric, USA and USA2
 
 ---
 
