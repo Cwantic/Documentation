@@ -127,7 +127,7 @@ from Cwantic.MetaPiping.Core import Tee
 | Taper | bool | True if variable thickness |
 | Nc | int | Number of flanges attached to the run elements (B31J only) |
 | L1 | float | Branch reinforcement length |
-| TN | float | Branch connections and lateral connections CONSTANT thickness |
+| TN | float | Branch connections and lateral connections reinforced thickness |
 | RP | float | Branch outer radius |
 | PD | float | Pad thickness for reinforced fabricated tees |
 | R2 | float | Branch-to-run fillet radius |
@@ -208,7 +208,7 @@ from Cwantic.MetaPiping.Core import Reducer
 | Angle | float | Cone angle (in dgrees) |
 | L12 | float | Minimum tangent L1, L2 (Class 1 and B31J) |
 | R12 | float | Minimum radius r1, r2 (Class 1 and B31J) |
-| FF | float | |
+| FF | float | User-defined flexibility factor |
 
 [Click here for more information about PipeSection](https://documentation.metapiping.com/Python/Classes/section.html#2-pipesection)
 

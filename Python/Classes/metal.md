@@ -33,38 +33,38 @@ metal = Model()
 | DefaultOperatingDensity | float | Default operating density |
 | DefaultTestDensity | float | Default test density |
 | DefaultDesignCondition | OperatingCondition | Default design condition |
-| ColdModulus | bool | True if cold modulus is used for all cases |
+| ColdModulus | bool | True if cold modulus is used for all cases, otherwise hot modulus is used |
 | HotAllowable | bool | True if allowable stress at operating temperature is used, otherwise design temperature is used |
 | PressureStiffening | bool | True if pressure correction for bends |
 | PressureElongation | bool | True if pressure elongation is considered for thermal expansion and test cases |
 | SimplePressureStress | bool | True if simplified formula is used for pressure stress |
 | ModalAnalysis | bool | True if modal extraction is performed |
-| ModalRefCase | StaticCase | Young modulus is evaluated at the temperature of the reference case (Hot modulus option only) |
-| CutOffFrequency | float | Cut-off frequency for modal extraction |
-| MassGenerationFrequency | float | Frequency for automatic mass point generation |
-| NbMaxModes | int | Maximum number of extracted mode shapes |
-| MassModeling | int | |
-| BranchModeling | TeeModeling | |
-| BranchForcesAtSurface | bool | |
-| ThermalCyclesPerElement | bool | |
-| TrueTransientRange | bool | |
-| AlternativeKe | bool | |
-| Average3Sm | bool | |
-| OptimizedResidualMoments | bool | |
-| OutputFatigueAtAllPoints | bool | |
-| OutputEq12And13Always | bool | |
-| ExtrapolateFatigueCurves | bool | |
-| ExtrapolateCreepCurves | bool | |
-| RB3661_15 | bool | |
-| ReducerModulus | ReducerModulus | |
-| RB3662_24 | bool | |
-| RB3662_Relaxation | bool | |
-| SteelToConcreteRatio | float | |
-| ConsistentMasses | bool | |
+| ModalRefCase | StaticCase | Young modulus used in modal extraction is evaluated at the temperature of the reference case (Hot modulus option only) |
+| CutOffFrequency | float | Cut-off frequency |
+| MassGenerationFrequency | float | Automatic mass point generation frequency|
+| NbMaxModes | int | Maximum number of extracted mode shapes (if cut-off frequency is 0)|
+| MassModeling | int | Mass modeling option (for compatibility with PIPESTRESS - field TITL/BL) |
+| BranchModeling | TeeModeling | Determines how branches are modeled |
+| BranchForcesAtSurface | bool | True if the branch forces and moments are taken at run surface (when allowed by the calculation code) |
+| ThermalCyclesPerElement | bool | True if the equivalent number of cycles and stress reduction factor are determined at every point, otherwise the mainimum stress reduction factor is used at all points |
+| TrueTransientRange | bool | True if the true range of the thermal gradient stress is calculated, otherwise the range of the thermal gradient stress is determined using the sign entered in the thermal case |
+| AlternativeKe | bool | If true, use Ke.meca for mechanical stresses and Ke.ther for thermal stresses as per paragraph B 3653.6 a) (RCC-M only) |
+| Average3Sm | bool | If true, the average value of 3Sm for the load set pair is used in absence of mechanical loads, otherwise the lowest value of 3Sm is used (ASME only) |
+| ResidualRunMoment | ResidualRunMoment | The residual run moment of tees is determined based on the sign of the moments on both sides of the run. When the loads are unsigned, this option controls how the residual moment is calculated |
+| OutputFatigueAtAllPoints | bool | True if the detailed fatigue analysis is output at all points, otherwise it is only output at points where the fatigue criteria are not met |
+| OutputEq12And13Always | bool | True if the value of equations 12 and 13 is always output, otherwise it is only output when equation 10 exceeds 3Sm (ASME and RCC-M only) |
+| ExtrapolateFatigueCurves | bool | True if the fatigue curves are extrapolated beyond the last point |
+| ExtrapolateCreepCurves | bool | True if the creep curves are extrapolated beyond the last point (RCC-MRx only) |
+| RB3661_15 | bool | True if the alternative rule RB 3661.15 is used (RCC-MRx only) |
+| ReducerModulus | ReducerModulus | Determines what section modulus Z and ratio D/t is used for reducers (RCC-MRx only) |
+| RB3662_24 | bool | True if the alternative rule RB 3662.24 is used (RCC-MRx only) |
+| RB3662_Relaxation | bool | True if relaxation is taken into account (RCC-MRx only) |
+| SteelToConcreteRatio | float | Ratio of steel to concrete elastic modulus used with the rigid anchor plate method. If 0, the ratio is determined automatically |
+| ConsistentMasses | bool | True if consistent mass matrices are used, otherwise lumped mass matrices are used |
 
 REM : a model must have one calculation code of type PipingCode or StructureCode.
 
-[Click here for more information about Units, OperatingCondition, TeeModeling and ReducerModulus](https://documentation.metapiping.com/Python/Classes/types.html)
+[Click here for more information about Units, OperatingCondition, TeeModeling, ResidualRunMoment and ReducerModulus](https://documentation.metapiping.com/Python/Classes/types.html)
 
 [Click here for more information about CalculationCode](https://documentation.metapiping.com/Python/Classes/code.html)
 
@@ -125,21 +125,20 @@ The class **Model** also provides lists of load cases :
 
 [Click here for more information about all Loadcase types](https://documentation.metapiping.com/Python/Classes/loadcase.html)
 
-The class **Model** also provides constants values (in MKS units) for restraint's default stiffness :
+The class **Model** also provides default stiffness values (in MKS units) for restraints and spring elements :
 
 | Name | Value | Description |
 | ---- | ----- | ----------- |
-| ANCH_TSTIFF | 1.75e13 | |
-| ANCH_RSTIFF | 1.13e12 | |
-| ROTR_STIFF | 1.13e12 | |
-| RSTN_STIFF | 8.75e8 | |
-| SNUB_STIFF | 2.625e8 | |
-| VSUP_STIFF | 8.75e8 | |
-| VSUP_KPIN | 1.75e13 | |
-| SPRS_TSTIFF | 17.513 | |
-| SPRS_RSTIFF | 0.136 | |
-| SPRF_TFLEX | 5.71e-14 | |
-| SPRF_RFLEX | 8.851e-13 | |
+| ANCH_TSTIFF | 1.75e13 | Translational stiffness of anchors |
+| ANCH_RSTIFF | 1.13e12 | Rotational stiffness of anchors |
+| ROTR_STIFF | 1.13e12 | Stiffness of rotational restraints |
+| RSTN_STIFF | 8.75e8 | Stiffness of translational restraints |
+| SNUB_STIFF | 2.625e8 | Stiffness of snubbers |
+| VSUP_STIFF | 8.75e8 | Stiffness of variable spring hangers |
+| VSUP_KPIN | 1.75e13 | Pinned stiffness of spring hangers |
+| SPRS_TSTIFF | 17.513 | Translational stiffness of spring elements |
+| SPRS_RSTIFF | 0.136 | Rotational stiffness of spring elements |
+
 
 Example of piping model (without loadings) :
 

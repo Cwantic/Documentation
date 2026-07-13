@@ -39,6 +39,10 @@ Select a **Spectra** : *R.G. 1.60 - 2% Damping* in this example.
 
 See §2.
 
+<ins>Modal set</ins> :
+
+Name of modal set to be used (blank = default modal extraction)
+
 <ins>Level</ins> :
 
 This field is intended for nuclear piping codes only. The possible values are : A (normal conditions), B (upset), C (emergency), D (faulted) and T (test). 
@@ -47,13 +51,20 @@ This field is intended for nuclear piping codes only. The possible values are : 
 
 The equations are code-dependent.
 
-<ins>Method</ins> :
+<ins>Method - Interlevel</ins> :
 
-The solutions for each group of supports are combined using one of the following method in order to obtain the total secondary response :
+The solutions for each group of supports in a given direction are combined using one of the following method in order to obtain the total secondary response in that direction :
 
 - 0- Absolute
 - 1- SRSS
 
+<ins>Method - Interspatial</ins> :
+
+The solutions for each direction are combined using one of the following method in order to obtain the total secondary response :
+
+- 0- Absolute
+- 1- SRSS
+- 2- Newmark
 
 <ins>Treat as primary</ins> :
 

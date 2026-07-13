@@ -16,12 +16,12 @@ grand_parent: Python
 
 | Name | Type | Description |
 | --- | ----------- | ----------- |
-| Code | char | |
-| Edition | int | |
-| IsImplemented | bool | |
-| Name | string | |
-| ReleaseDate | string | |
-| Target | CodeTarget | |
+| Code | char | Code identifier|
+| Edition | int | Code edition |
+| IsImplemented | bool | True if code edition is implemented in Code_Aster solver |
+| Name | string | Code name |
+| ReleaseDate | string | Date of release |
+| Target | CodeTarget | Type of calculation code |
 | Warnings | List of string | For internal use |
 | Output | TextReport | For internal use |
 

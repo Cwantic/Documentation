@@ -663,7 +663,7 @@ layer.Visible = True
 | AbsoluteWithPhase | 3 | |
 | SRSSWithPhase | 4 | |
 | Envelope | 5 | |
-| SRRSCounterphase | 6 | |
+| SRSSCounterphase | 6 | |
 
 ```python
 # Python script
@@ -917,17 +917,17 @@ option = OvalizationOption.Circular
 ...
 ```
 
-| Property | Value |
-| ---- | ----------- |
-| Circular | 0 |
-| Elliptical | 1 |
-| Discontinuity | 2 |
+| Property | Value | Description |
+| ---- | ----------- | --- |
+| Circular | 0 | Circular cross-section |
+| Elliptical | 1 | Elliptical cross-section |
+| Discontinuity | 2 | Out-of-roundness with discontinuity |
 
 ---
 
 * PinnedCase
 
-Pinned possible values
+Pinned option for spring hangers
 
 ```python
 # Python script
@@ -937,11 +937,11 @@ pinned = PinnedCase.Design
 ...
 ```
 
-| Property | Value |
-| ---- | ----------- |
-| Design | 0 |
-| DesignAndTest | 1 |
-| DesignAndEmpty | 2 |
+| Property | Value | Description |
+| ---- | ----------- | --- |
+| Design | 0 | Pinned for design weight analysis |
+| DesignAndTest | 1 | Pinned for design weight and test weight analyses |
+| DesignAndEmpty | 2 | Pinned for design weight and empty weight analyses |
 
 ---
 
@@ -983,7 +983,31 @@ pt = Point(0, 0)
 
 * ReducerModulus
 
-TO DO
+Section modulus Z and D/t ratio used for reducers (RCC-MRx only)
+
+| Property | Value | Description |
+| ---- | ----------- | ----- |
+| AtEnd | 0 | Actual Z and D/t at each end |
+| MinimumAlways | 1 | Minimum Z and maximum D/t at both ends |
+| MinimumForStress | 2 | Minimum Z and maximum D/t at both ends for stress check only |
+
+
+---
+
+* ResidualRunMoment
+
+Method for determining residual run moments of unsigned load cases (Class 1 only)
+
+| Property | Value | Description |
+| ---- | ----------- | ----- |
+| PIPESTRESS | 0 | Same as PIPESTRESS (1) |
+| PIPESTRESS_Center | 1 | Same as PIPESTRESS (2) |
+| Optimized | 2 | Optimized (1) |
+| Optimized_Center | 3 | Optimized (2) |
+| Simple | 4 | Minimum of run moments at both sides |
+
+(1) If branch moments are taken at run surface, they are used for determining the residual run moments
+(2) Branch moments at intersection are always used for determining the residual run moments
 
 ---
 
@@ -994,10 +1018,10 @@ Class of a spectrum curve.
 | Property | Type | MKS Units |
 | ---- | ----------- | --- |
 | NbPoints | int | - |
-| X | List of float | |
-| Y | List of float | |
-| F1 | float | |
-| F2 | float | |
+| X | List of float | Hz (if frequency) or s (if period) |
+| Y | List of float | g's |
+| F1 | float | Hz |
+| F2 | float | Hz |
 
 ---
 

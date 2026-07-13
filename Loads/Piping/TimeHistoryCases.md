@@ -27,6 +27,10 @@ Enter a **Case number** and a **Title**.
 
 Select the time history event associated with the load case. If no event is selected, the time histories from the external THF file connected to the study are used.
 
+<ins>Modal set</ins> :
+
+Name of modal set to be used (blank = default modal extraction)
+
 <ins>Level</ins> :
 
 This field is intended for nuclear piping codes only. The possible values are : A (normal conditions), B (upset), C (emergency), D (faulted) and T (test). 

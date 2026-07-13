@@ -116,12 +116,12 @@ The type *LinearRestraintType* is an enumeration with the following values:
 
 | Name | Type | Description |
 | --- | ----------- | ----------- |
-| Gapm | float | |
-| K1m | float | |
-| K2m | float | |
-| FLm | float | |
-| Gapp | float | |
-| K1p | float | |
-| K2p | float | |
-| FLp | float | |
-| Mu | float | |
+| Gapm | float | Negative gap |
+| K1m | float | First spring constant in the negative direction |
+| K2m | float | Second spring constant in the negative direction |
+| FLm | float | Reaction at stiffness transition from K1m to K2m |
+| Gapp | float | Positive gap |
+| K1p | float | First spring constant in the positive direction |
+| K2p | float | Second spring constant in the positive direction |
+| FLp | float | Reaction at stiffness transition from K1p to K2p |
+| Mu | float | Coulomb coefficient of friction between the pipe and the support |

@@ -16,15 +16,15 @@ grand_parent: Python
 | --- | ----------- | ----------- |
 | Number | int | Unique load number |
 | Title | string | Load title |
-| Equation | char | |
-| NbCycles | int | |
-| Level | char | |
-| Duration | float | In hours (HDPE material) |
-| IsDynamic | bool | False by default |
-| IsSigned | bool | False by default |
-| RefCase | StaticCase | |
+| Equation | char | Equation code |
+| NbCycles | int | Number of cycles|
+| Level | char | blank or A, B, C, D, T  |
+| Duration | float | Duration in hours |
+| IsDynamic | bool | True if loading is dynamic |
+| IsSigned | bool | True if loading is signed |
+| RefCase | StaticCase | Reference case for P/T|
 | Memo | string | |
-| CheckFasteners | bool | For structure loads only |
+| CheckFasteners | bool | True if fasteners are checked (MetaStructure only) |
 
 ## 1. DynamicCase
 
@@ -34,7 +34,7 @@ grand_parent: Python
 
 | Name | Type | Description |
 | --- | ----------- | ----------- |
-| ModalSet | string | If empty, use of model's modal extraction properties |
+| ModalSet | string | Used modal set. If empty, default modal extraction is used |
 
 IsDynamic => true
 
@@ -46,10 +46,10 @@ IsSigned => false
 
 | Name | Type | Description |
 | --- | ----------- | ----------- |
-| Name | string | |
-| CutOffFrequency | float | |
-| NbMaxModes | int | |
-| RefCase | StaticCase | |
+| Name | string | Identifier |
+| CutOffFrequency | float | Cut-off frequency (in Hz) |
+| NbMaxModes | int | Number of extracted modes (if cut-off frequency not entered) |
+| RefCase | StaticCase | Reference case |
 
 Can be used in all DynamicCase.
 

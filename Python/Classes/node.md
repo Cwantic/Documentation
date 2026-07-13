@@ -86,4 +86,4 @@ if node.JointType == JointType.ButtWeldAsWelded:
 | ConcentricFabricatedReducer | Concentric fabricated reducers |
 | ThrustCollar | Thrust collar |
 | ElectrofusionCoupling | Electrofusion coupling |
-| HDPEBoltedFlange | |
+| HDPEBoltedFlange | Bolted flange |

@@ -40,6 +40,10 @@ Select a **Spectra** : *R.G. 1.60 - 2% Damping* in this example.
 
 See §2.
 
+<ins>Modal set</ins> :
+
+Name of modal set to be used (blank = default modal extraction)
+
 <ins>Level</ins> :
 
 This field is intended for nuclear piping codes only. The possible values are : A (normal conditions), B (upset), C (emergency), D (faulted) and T (test). 
@@ -69,6 +73,12 @@ For interlevel :
 - 4- SRSS with phase
 - 5- Envelope
 - 6- SRSS with counterphase
+
+For interspatial :
+
+- 0- Absolute
+- 1- SRSS
+- 2- Newmark
 
 For order :
 

@@ -202,7 +202,13 @@ You may also enter a title and a memo.
 
 Check the box **Process all restraints** to output the reactions for all supports. If checked, the reactions can be output in the local coordinates of the supports (instead of the global coordinates) by checking the box **Output the reactions in local coordinate system**.
 
+Check the box **Output displaced coordinates instead of displacements** to output the displaced coordinates of nodes instead of displacements.
+
 If flanges are to be checked, select the piping code, edition, and calculation method.
+
+Click on **Import POSTR file** to convert an existing POSTR file (usually with extension .pos or .txt). 
+Click on **Import Post file** to import the data from an existing .post file.
+Click on **Import Groups** to import the groups from an existing .post file.
 
 
 #### 3.11.2 Groups
@@ -225,7 +231,7 @@ A group is a combination of load cases defined in the piping model, and/or previ
 
 Multipliers may be specified for the constituent load cases or groups by checking the box **Show case multipliers Fn**.
 
-The load cases defined in the model are listed on the right. Instead of typing the case number in columns Ref. and C1 to C6, you can also double-click on the load case in the list.
+The load cases defined in the model are listed on the right in bold font. The groups are appended in regular font. Instead of typing the case number in columns Ref. and C1 to C6, you can also double-click on the load case in the list.
 
 #### 3.11.3 Restraints
 
@@ -239,7 +245,7 @@ Enter the nodes which reactions are to be processed.
 | Local | Reactions are output in the local directions of the restraints if checked |
 | Title |  |
 
-The retrained nodes are listed on the right. Instead of typing the node name, you can also double-click on the node in the list.
+The retrained nodes are listed on the right. Instead of typing the node name, you can also double-click on the node in the list. 
 
 #### 3.11.4 Nodes
 

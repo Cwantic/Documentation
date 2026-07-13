@@ -24,6 +24,7 @@ MKS Derived Units (informative) :
 | Velocity                | m·s⁻¹                         | —            | m/s    |
 | Acceleration            | m·s⁻²                         | —            | m/s²   |
 | Force                   | kg·m·s⁻²                     | newton       | N      |
+| Moment                  | kg·m²·s⁻²                    | -       | N.m      |
 | Work / Energy           | kg·m²·s⁻²                   | joule        | J      |
 | Power                   | kg·m²·s⁻³                   | watt         | W      |
 | Pressure                | kg·m⁻¹·s⁻²                  | pascal       | Pa     |
@@ -159,12 +160,12 @@ PROPERTIES :
 | Name | Type | Description | Default value |
 | --- | ----------- | ----------- | --- |
 | Type | TeeType | Type of tee | BranchConnection (see below) |
-| TN | Float | Branch pipe wall thickness | 0 |
-| RP | Float | Branch Outer Radius | 0 |
-| PD | Float | Pad Thickness for Reinforced Fabricated Tees | 0 |
-| R2 | Float | Branch-to-run Fillet Radius | 0 |
-| RX | Float | Transition Radius | 0 |
-| Angle | Float | Angle between run and branch | 0 |
+| TN | Float | Reinforced branch thickness | 0 |
+| RP | Float | Branch outer radius | 0 |
+| PD | Float | Pad thickness for reinforced fabricated tees | 0 |
+| R2 | Float | Branch-to-run fillet radius | 0 |
+| RX | Float | Transition radius | 0 |
+| Angle | Float | Angle between run and branch (in radians) | 0 |
 | CollectorSize | Float | Length of run | 0.3 |
 | BranchSize | Float | Length of branch | 0.3 |
 
@@ -179,7 +180,7 @@ The type *TeeType* is an enumeration with the following values:
 | SweepoletFlush | Bonney Forge Sweepolet® (flush welded) |
 | SweepoletAsWelded | Bonney Forge Sweepolet® (as welded) |
 | Weldolet | Bonney Forge Weldolet® |
-| ExtrudedOutlet | Extruded Outlet or Extruded welding tee |
+| ExtrudedOutlet | Extruded outlet or extruded welding tee |
 | WeldedInContourInsert | Welded-in contour insert |
 | BranchWeldedOnFitting | Branch welded-on fitting |
 | Lateral | Piping lateral connection per WRC Bulletin 360 |
@@ -223,44 +224,44 @@ Properties :
 | MKS_BendMiter | Bool | For bend only : Miter or not ? |
 | MKS_BendSpacing | Float | For bend only : Length of miter elements |
 | MKS_BendElements | Int | For bend only : Number of miter elements |
-| MKS_BendFlange | Int | For bend only : Number of flanges |
-| MKS_BendFlex | Float | For bend only : Flexibility |
+| MKS_BendFlange | Int | For bend only : Number of flanged ends |
+| MKS_BendFlex | Float | For bend only : User-defined flexibility |
 | SpecBend | SpecificationBend | For bend only : see types page |
 | MKS_ReducerLength | Float | For reducer only : Length |
-| MKS_ReducerAngle | Float | For reducer only : Angle |
-| MKS_ReducerFlexibilityFactor | Float | For reducer only : Flexibility factor |
-| MKS_ReducerL12 | Float | For reducer only : L12 value |
-| MKS_ReducerR12 | Float | For reducer only : R12 value |
+| MKS_ReducerAngle | Float | For reducer only : Cone angle (in degrees) |
+| MKS_ReducerFlexibilityFactor | Float | For reducer only : User-defined flexibility factor |
+| MKS_ReducerL12 | Float | For reducer only : minimum tangent L1, L2 |
+| MKS_ReducerR12 | Float | For reducer only : minimum radius r1, r2 |
 | SpecReducer | SpecificationReducer | For reducer only : see types page |
-| NodeJointType | JointType | Node joint type see types page |
-| MKS_NodeMismatch | Float | Mismatch at node |
-| MKS_NodeFilletLength | Float | Fillet length at node |
-| MKS_NodeTMax | Float | TMax at node |
+| NodeJointType | JointType | Node joint type : see types page |
+| MKS_NodeMismatch | Float | Butt-weld mismatch at node |
+| MKS_NodeFilletLength | Float | Length of fillet weld at node |
+| MKS_NodeTMax | Float | tmax for Class 1 transition within 1:3 slope envelope at node |
 | NextNodeName | String | Force the name of the next node |
-| LongWeldType | LongWeldType | Type of longitudinal weld see types page |
+| LongWeldType | LongWeldType | Type of longitudinal weld : see types page |
 | MKS_LongWeldMismatch | Float | Mismatch of longitudinal weld |
 | MKS_EffectiveDiameter | Float | Class 1 only : effective diameter of pipe section |
 | MKS_EffectiveThickness | Float | Class 1 only : effective thickness of pipe section |
 | MKS_SpecBeamSection | BeamSection | For beam only : see types page |
 | BeamExtremity1 | BeamExtremity | For beam only : see types page |
 | BeamExtremity2 | BeamExtremity | For beam only : see types page |
-| BeamIndexExtremity1 | Int | For beam only : the index of the beam to apply the BeamExtremity1 |
-| BeamIndexExtremity2 | Int | For beam only : the index of the beam to apply the BeamExtremity2 |
+| BeamIndexExtremity1 | Int | For beam only : index of the beam to apply the BeamExtremity1 |
+| BeamIndexExtremity2 | Int | For beam only : index of the beam to apply the BeamExtremity2 |
 | BeamOffset1 | Float | For beam only : offset at extremity1 after BeamExtremity |
 | BeamOffset2 | Float | For beam only : offset at extremity2 after BeamExtremity |
-| BeamJoint1 | Joint | For beam only : joint at extremity1 see types page |
-| BeamJoint2 | Joint | For beam only : joint at extremity2 see types page |
-| Joint1PlateMaterial | MaterialModel | For beam only, bolted joint1 : plate material see types page |
-| Joint1BoltMaterial | MaterialModel | For beam only, bolted joint1 : bolt material see types page |
-| Joint1WeldMaterial | MaterialModel | For beam only, welded joint1 : weld material see types page |
-| Joint2PlateMaterial | MaterialModel | For beam only, bolted joint2 : plate material see types page |
-| Joint2BoltMaterial | MaterialModel | For beam only, bolted joint2 : bolt material see types page |
-| Joint2WeldMaterial | MaterialModel | For beam only, welded joint2 : weld material see types page |
-| BeamBucklingX | Float | For beam only : buckling along X |
-| BeamBucklingY | Float | For beam only : buckling along Y |
-| BeamBucklingZ | Float | For beam only : buckling along Z |
-| BeamLTBModel | LTBModel | For beam only : LTB model see types page |
-| BeamIsCable | Bool | For beam only : is the beam a cable ? |
+| BeamJoint1 | Joint | For beam only : joint at extremity1 - see types page |
+| BeamJoint2 | Joint | For beam only : joint at extremity2 - see types page |
+| Joint1PlateMaterial | MaterialModel | For beam only, bolted joint1 : plate material - see types page |
+| Joint1BoltMaterial | MaterialModel | For beam only, bolted joint1 : bolt material - see types page |
+| Joint1WeldMaterial | MaterialModel | For beam only, welded joint1 : weld material - see types page |
+| Joint2PlateMaterial | MaterialModel | For beam only, bolted joint2 : plate material - see types page |
+| Joint2BoltMaterial | MaterialModel | For beam only, bolted joint2 : bolt material - see types page |
+| Joint2WeldMaterial | MaterialModel | For beam only, welded joint2 : weld material - see types page |
+| BeamBucklingX | Float | For beam only : beam length multiplier for buckling around X (weak axis) |
+| BeamBucklingY | Float | For beam only : beam length multiplier for buckling around Y (strong axis) |
+| BeamBucklingZ | Float | For beam only : beam length multiplier for buckling around Z (torsion) |
+| BeamLTBModel | LTBModel | For beam only : LTB model - see types page |
+| BeamIsCable | Bool | For beam only : is the beam a cable (tension only) ? |
 
 [See the description of the object MaterialModel](https://documentation.metapiping.com/Python/Classes/material.html)
 
@@ -303,7 +304,7 @@ Change the position (index) of an element in model.Elements.
 | Element | Element | Existing element |
 | Index | Int | New index |
 
-REM : Index start from 0
+REM : Index starts from 0
 
 #### 5.1.3 ChangeElementLabelCommand
 
@@ -316,7 +317,7 @@ Change the label of an element.
 
 #### 5.1.4 ChangeElementLengthCommand
 
-Change the length of an element (piping element or beam). Not bend.
+Change the length of an element (piping element except bend, or beam).
 
 | Param | Type | Description |
 | ---- | ----------- | ----------- |
@@ -326,7 +327,7 @@ Change the length of an element (piping element or beam). Not bend.
 
 REM : if length = 0, the element will be removed and the adjacent ones reconnected.
 
-REM : if shift = False, the new length must not exceed the actual length + next element length.
+REM : if shift = False, the new length must not exceed the current element length + next element length.
 
 #### 5.1.5 ChangeElementXDirCommand
 
@@ -363,7 +364,7 @@ Copy a list of elements in translation, rotation or mirror with repetition.
 
 | Param | Type | Description |
 | ---- | ----------- | ----------- |
-| Elements | `List<Element>` | List of existing element |
+| Elements | `List<Element>` | List of existing elements |
 | Mode | CopyMode | see below |
 | Params | `List<double>` | Params of the copy, see below |
 | Repetition | Int | 1 by default, only for translation and rotation |
@@ -400,7 +401,7 @@ Params :
         - Params[1] = Ycenter
         - Params[2] = Zcenter
         - Params[3] = 0 for global Xaxis, 1 for global Yaxis, 2 for global Zaxis
-        - Params[4] = Angle
+        - Params[4] = Angle (in degrees)
     CopyMode.Mirror :
         - Params[0] = Nx
         - Params[1] = Ny
@@ -415,7 +416,7 @@ REM : (Nx, Ny, Nz, Nd) are the parametric values of a global plane
 
 #### 5.1.8 CutCommandEx
 
-Cut an element (piping or beam) in two parts from a node and a distance.
+Cut an element (piping or beam) in two parts at a distance from a node.
 
 | Param | Type | Description |
 | ---- | ----------- | ----------- |
@@ -425,11 +426,11 @@ Cut an element (piping or beam) in two parts from a node and a distance.
 | NodeName | String | Name of the new node |
 | Intersection | Bool | Use the intersection points in case of adjacent bends ? |
 
-REM : if Intersection = True, the distance is given from that point instead of the node
+REM : if Intersection = True, the distance is given from the intersection point instead of the end node
 
 #### 5.1.9 CutNCommandEx
 
-Cut an element (piping or beam) in aNumber of equal elements. aNumber > 1.
+Cut an element (piping or beam) in a Number of equal elements. Number > 1.
 
 | Param | Type | Description |
 | ---- | ----------- | ----------- |
@@ -437,7 +438,7 @@ Cut an element (piping or beam) in aNumber of equal elements. aNumber > 1.
 | Number | Float | Number of elements |
 | Intersection | Bool | Use the intersection points in case of adjacent bends ? |
 
-REM : if Intersection = True, the distance to cut is given from that point instead of the extremity nodes
+REM : if Intersection = True, the distance to cut is given from the intersection point instead of the end node
 
 #### 5.1.10 MergeCommand
 
@@ -447,11 +448,11 @@ Merge of 2 colinear elements of same type and properties on node.
 | ---- | ----------- | ----------- |
 | Node | Node | Selected node |
 
-REM : the node will be removed as well as force/moment on that node, lump mass, Local coordinates...
+REM : the node will be removed as well as force/moment on that node, lump mass, local coordinates, etc.
 
 #### 5.1.11 ModifyPipingSectionCommand
 
-Modify the section of pipings. Set the section in CurrentPipingValues first.
+Modify the section of piping elements. Set the section in CurrentPipingValues first.
 
 | Param | Type | Description |
 | ---- | ----------- | ----------- |
@@ -474,7 +475,7 @@ Pipings.Add(piping1) # Use Add instead of append with C# list !
 
 #### 5.1.12 ModifyStressOnOffCommand
 
-Modify the stress On/Off property of pipings. The list can contain *object* but the command will operate only on *piping*.
+Modify the stress On/Off property of piping elements. The list can contain *object* but the command will operate only on *piping*.
 
 | Param | Type | Description |
 | ---- | ----------- | ----------- |
@@ -557,7 +558,7 @@ Params :
         - Params[1] = Ycenter
         - Params[2] = Zcenter
         - Params[3] = 0 for global Xaxis, 1 for global Yaxis, 2 for global Zaxis
-        - Params[4] = Angle
+        - Params[4] = Angle (in degrees)
     MoveMode.Mirror :
         - Params[0] = Nx
         - Params[1] = Ny
@@ -705,7 +706,7 @@ Modify selected restraints to anchor.
 | Param | Type | Description |
 | ---- | ----------- | ----------- |
 | Restraints | `List<Restraint>` | List of existing restraints |
-| CoordinateSystem | CoordinateSystem | Orientation of the restraint, see types page |
+| CoordinateSystem | CoordinateSystem | Orientation of the restraints, see types page |
 | Elements | `List<Element>` | List of the attached elements on nodes |
 | Level | String | Level (for seismic analysis) |
 | Kx | float | Stiffness along X: 0 if free, > 0 if rigid |
@@ -737,7 +738,7 @@ Restraints.Add(R1) # Use Add instead of append with C# list !
 
 Add an anchor plate on a node. Added on **model.Restraints**.
 
-Only available on **MetaStructure**.
+Only available in **MetaStructure**.
 
 | Param | Type | Description |
 | ---- | ----------- | ----------- |
@@ -772,7 +773,7 @@ anchorPlate = AnchorPlate()
 
 #### 5.3.2 ModifyRestraintsToAnchorPlateCommand
 
-Modify selected restraints to anchor plate. Only available on **MetaStructure**.
+Modify selected restraints to anchor plate. Only available in **MetaStructure**.
 
 | Param | Type | Description |
 | ---- | ----------- | ----------- |
@@ -875,9 +876,9 @@ Change the buckling values of an existing beam.
 | Param | Type | Description |
 | ---- | ----------- | ----------- |
 | Beam | Beam | Existing beam |
-| BucklingX | Float | Buckling along X |
-| BucklingY | Float | Buckling along Y |
-| BucklingZ | Float | Buckling along Z |
+| BucklingX | Float | Buckling around X |
+| BucklingY | Float | Buckling around Y |
+| BucklingZ | Float | Buckling around Z |
 | LTBModel | LTBModel | See types page |
 
 #### 5.4.5 ChangeBeamCableCommand
@@ -1148,7 +1149,7 @@ REM : the preceding and next element will be extended to the bend.
 
 #### 5.6.3 InsertBendCommand
 
-Insert a bend on a node. Set the properties, the section and the material in CurrentPipingValues first.
+Insert a bend at a node. Set the properties, the section and the material in CurrentPipingValues first.
 
 | Param | Type | Description |
 | ---- | ----------- | ----------- |
@@ -1202,7 +1203,7 @@ Add a flange. Set the section and material in CurrentPipingValues first.
 
 #### 5.7.2 InsertFlangeCommand
 
-Insert a flange on a node. Set the section and the material in CurrentPipingValues first.
+Insert a flange at a node. Set the section and the material in CurrentPipingValues first.
 
 | Param | Type | Description |
 | ---- | ----------- | ----------- |
@@ -1240,7 +1241,7 @@ Modify an existing flange. Set the section and material in CurrentPipingValues f
 
 #### 5.8.1 CreateConstantHangerCommand
 
-Add a constant hanger on nodes. Added to **model.Restraints**.
+Add a constant hanger at nodes. Added to **model.Restraints**.
 
 | Param | Type | Description |
 | ---- | ----------- | ----------- |
@@ -1253,7 +1254,7 @@ Add a constant hanger on nodes. Added to **model.Restraints**.
 | Dz | Float | Z component of the hanger direction |
 | Stiffness | Float | Stiffness, must be equal to 0 |
 | Force | Float | Pre-compression/pre-tension force |
-| Pinned | PinnedCase | See types page, must be equal to PinnedCase.Design |
+| Pinned | PinnedCase | See types page (PinnedCase.Design used by default in UI)|
 | Layer | Layer | Layer, see types page |
 | Label | String | Label |
 
@@ -1276,7 +1277,7 @@ Elements.Add(N1.Elements[0]) # Use Add instead of append with C# list !
 
 #### 5.8.2 CreateVariableHangerCommand
 
-Add a variable hanger on nodes. Added to **model.Restraints**.
+Add a variable hanger at nodes. Added to **model.Restraints**.
 
 | Param | Type | Description |
 | ---- | ----------- | ----------- |
@@ -1289,7 +1290,7 @@ Add a variable hanger on nodes. Added to **model.Restraints**.
 | Dz | Float | Z component of the hanger direction |
 | Stiffness | Float | Stiffness, must be > 0 |
 | Force | Float | Pre-compression/pre-tension force |
-| Pinned | PinnedCase | See types page, must be equal to PinnedCase.Design |
+| Pinned | PinnedCase | See types page (PinnedCase.Design used by default in UI) |
 | Layer | Layer | Layer, see types page |
 | Label | String | Label |
 
@@ -1325,7 +1326,7 @@ Modify a list of restraints to constant hanger.
 | Dz | Float | Z component of the hanger direction |
 | Stiffness | Float | Stiffness, must be equal to 0 |
 | Force | Float | Pre-compression/pre-tension force |
-| Pinned | PinnedCase | See types page, must be equal to PinnedCase.Design |
+| Pinned | PinnedCase | See types page (PinnedCase.Design used by default in UI) |
 | Layer | Layer | Layer, see types page |
 | Label | String | Label |
 
@@ -1361,7 +1362,7 @@ Modify a list of restraints to variable hanger.
 | Dz | Float | Z component of the hanger direction |
 | Stiffness | Float | Stiffness, must be > 0 |
 | Force | Float | Pre-compression/pre-tension force |
-| Pinned | PinnedCase | See types page, must be equal to PinnedCase.Design |
+| Pinned | PinnedCase | See types page (PinnedCase.Design used by default in UI) |
 | Layer | Layer | Layer, see types page |
 | Label | String | Label |
 
@@ -1433,7 +1434,7 @@ Add a matrix element. Set the section and material in CurrentPipingValues first.
 
 #### 5.10.2 InsertMatrixCommand
 
-Insert a matrix element on a node. Set the section and material in CurrentPipingValues first.
+Insert a matrix element at a node. Set the section and material in CurrentPipingValues first.
 
 | Param | Type | Description |
 | ---- | ----------- | ----------- |
@@ -1515,7 +1516,7 @@ Modify an existing matrix element. Set the section and material in CurrentPiping
 
 #### 5.11.1 AddLocalCoordinateSystemCommand
 
-Add a local coordinate system on an existing node. Added on **model.DLCSs**.
+Add a local coordinate system at an existing node. Added on **model.DLCSs**.
 
 | Param | Type | Description |
 | ---- | ----------- | ----------- |
@@ -1534,12 +1535,12 @@ Z = Vector3D(0, 0, 1)
 
 #### 5.11.2 AddLumpedMassCommand
 
-Add a lumped mass on an existing node. Added on **model.LumpedMasses**.
+Add a lumped mass at an existing node. Added on **model.LumpedMasses**.
 
 | Param | Type | Description |
 | ---- | ----------- | ----------- |
 | Node | Node | Existing node |
-| Mass | Float | Mass on node |
+| Mass | Float | Mass at node |
 
 #### 5.11.3 AddNodeCommand
 
@@ -1813,7 +1814,7 @@ Modify an existing reducer. Set the properties, the section and the material in 
 | LocalY | Float | Y component of local X axis |
 | LocalZ | Float | Z component of local X axis |
 | Angle | Float | Angle |
-| FlexibilityFactor | Float | Flexibility factor |
+| FlexibilityFactor | Float | User-defined flexibility factor |
 | R12 | Float | Class 1 only |
 | L12 | Float | Class 1 only |
 | PipingValues1 | CurrentPipingValues | see §4.2, used for section1 and material definition |
@@ -1870,7 +1871,7 @@ Add a non-linear restraint on nodes. Added to **model.Restraints**.
 | Dx | Float | X component of the restraint direction |
 | Dy | Float | Y component of the restraint direction |
 | Dz | Float | Z component of the restraint direction |
-| Stiffness | Float | Translational Spring Constant |
+| Stiffness | Float | Translational spring constant |
 | Gapm | Float | Negative gap |
 | K1m | Float | First spring constant in the negative direction |
 | K2m | Float | Second spring constant in the negative direction |
@@ -2017,7 +2018,7 @@ Modify a list of restraints to non-linear restraint.
 | Dx | Float | X component of the restraint direction |
 | Dy | Float | Y component of the restraint direction |
 | Dz | Float | Z component of the restraint direction |
-| Stiffness | Float | Translational Spring Constant |
+| Stiffness | Float | Translational spring constant |
 | Gapm | Float | Negative gap |
 | K1m | Float | First spring constant in the negative direction |
 | K2m | Float | Second spring constant in the negative direction |
@@ -2258,7 +2259,7 @@ Add a snubber on nodes. Added to **model.Restraints**.
 | Dx | Float | X component of the restraint direction |
 | Dy | Float | Y component of the restraint direction |
 | Dz | Float | Z component of the restraint direction |
-| Stiffness | Float | Translational Spring Constant |
+| Stiffness | Float | Translational spring constant |
 | Layer | Layer | Layer, see types page |
 | Label | String | Label |
 
@@ -2292,7 +2293,7 @@ Modify a list of restraints to snubber.
 | Dx | Float | X component of the restraint direction |
 | Dy | Float | Y component of the restraint direction |
 | Dz | Float | Z component of the restraint direction |
-| Stiffness | Float | Translational Spring Constant |
+| Stiffness | Float | Translational spring constant |
 | Layer | Layer | Layer, see types page |
 | Label | String | Label |
 
@@ -2382,9 +2383,9 @@ Add a spring. Set the section and material in CurrentPipingValues first.
 | Kx | Float | Translational stiffness along X |
 | Ky | Float | Translational stiffness along Y |
 | Kz | Float | Translational stiffness along Z |
-| Krx | Float | Rotational stiffness along X |
-| Kry | Float | Rotational stiffness along Y |
-| Krz | Float | Rotational stiffness along Z |
+| Krx | Float | Rotational stiffness around X |
+| Kry | Float | Rotational stiffness around Y |
+| Krz | Float | Rotational stiffness around Z |
 | PipingValues | CurrentPipingValues | see §4.2, used for section and material definition |
 
 #### 5.20.2 InsertSpringCommand
@@ -2402,9 +2403,9 @@ Insert a spring on a node. Set the section and material in CurrentPipingValues f
 | Kx | Float | Translational stiffness along X |
 | Ky | Float | Translational stiffness along Y |
 | Kz | Float | Translational stiffness along Z |
-| Krx | Float | Rotational stiffness along X |
-| Kry | Float | Rotational stiffness along Y |
-| Krz | Float | Rotational stiffness along Z |
+| Krx | Float | Rotational stiffness around X |
+| Kry | Float | Rotational stiffness around Y |
+| Krz | Float | Rotational stiffness around Z |
 | PipingValues | CurrentPipingValues | see §4.2, used for section and material definition |
 
 #### 5.20.3 ModifySpringCommand
@@ -2420,9 +2421,9 @@ Modify an existing spring. Set the section and material in CurrentPipingValues f
 | Kx | Float | Translational stiffness along X |
 | Ky | Float | Translational stiffness along Y |
 | Kz | Float | Translational stiffness along Z |
-| Krx | Float | Rotational stiffness along X |
-| Kry | Float | Rotational stiffness along Y |
-| Krz | Float | Rotational stiffness along Z |
+| Krx | Float | Rotational stiffness around X |
+| Kry | Float | Rotational stiffness around Y |
+| Krz | Float | Rotational stiffness around Z |
 | PipingValues | CurrentPipingValues | see §4.2, used for section and material definition |
 
 ### 5.21 Soil
@@ -2586,7 +2587,7 @@ Add a valve. Set the section and material in CurrentPipingValues first.
 | EX | Float | X component of excentricity (if type = 3) |
 | EY | Float | Y component of excentricity (if type = 3) |
 | EZ | Float | Z component of excentricity (if type = 3) |
-| Fluid | Bool | With fluid ? |
+| Fluid | Bool | Stem contains fluid ? |
 | Mass | Float | Mass of the valve |
 | ThicknessFactor | Float | Thickness factor |
 | PipingValues | CurrentPipingValues | see §4.2, used for section and material definition |
@@ -2607,7 +2608,7 @@ Insert a valve on a node. Set the section and material in CurrentPipingValues fi
 | EX | Float | X component of excentricity (if type = 3) |
 | EY | Float | Y component of excentricity (if type = 3) |
 | EZ | Float | Z component of excentricity (if type = 3) |
-| Fluid | Bool | With fluid ? |
+| Fluid | Bool | Stem contains fluid ? |
 | Mass | Float | Mass of the valve |
 | ThicknessFactor | Float | Thickness factor |
 | PipingValues | CurrentPipingValues | see §4.2, used for section and material definition |
@@ -2626,7 +2627,7 @@ Modify an existing valve. Set the section and material in CurrentPipingValues fi
 | EX | Float | X component of excentricity (if type = 3) |
 | EY | Float | Y component of excentricity (if type = 3) |
 | EZ | Float | Z component of excentricity (if type = 3) |
-| Fluid | Bool | With fluid ? |
+| Fluid | Bool | Stem contains fluid ? |
 | Mass | Float | Mass of the valve |
 | ThicknessFactor | Float | Thickness factor |
 | PipingValues | CurrentPipingValues | see §4.2, used for section and material definition |
