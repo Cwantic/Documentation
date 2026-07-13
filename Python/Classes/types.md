@@ -1462,7 +1462,12 @@ Type of stratification
 
 * TeeModeling
 
-TO DO
+| Property | Value |
+| ---- | ----------- |
+| Rigid | 0 |
+| Pipe | 1 |
+| Class1 | 2 |
+| B31J | 3 |
 
 ---
 
