@@ -1517,9 +1517,15 @@ Type of transient
 
 * Units
 
-Class of unit system
+Class of units
 
-The following unit systems are currently supported : Metric, USA and USA2
+The following units are currently supported :
+
+| Units | Value |
+| ---- | ----------- |
+| Metric | 0 |
+| USA | 1 |
+| USA2 | 2 |
 
 ---
 
