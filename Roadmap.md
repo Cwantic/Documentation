@@ -25,13 +25,20 @@ has_children: false
 
 >**MetaPiping** :
 
-* CODETI Edition 2023
-* FEA improvements
+* Implementation of the CODETI 2013 and 2023 Editions
+* Finite Element Analysis (FEA) of piping components (straight pipes, elbows, reducers, equal tees, and branch connections) in accordance with RCC-M B 3200 – Pm + Pb linearized stress evaluation
+* Finite Element Analysis (FEA) of piping components (straight pipes, elbows, reducers, equal tees, and branch connections) in accordance with RCC-M B 3200 – detailed fatigue analysis
+* PCF import enhancements
+* PCF export
 * Requests from the user community
 
 >**MetaStructure** :
 
-* New assembly types
+* ASME Section III, Division 1, Subsection NF editions 2015, 2017, 2019, 2021, 2023, and 2025
+* New weld design and verification options
+* Enhanced anchor base plate verification (under the rigid base plate assumption), including neutral axis and folding line visualization
+* Option for automatic generation of connection eccentricities
+* Python-driven finite element analysis of anchor base plates
 * Requests from the user community
 
 ## Disclaimer
