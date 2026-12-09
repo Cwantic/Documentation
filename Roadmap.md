@@ -25,7 +25,7 @@ has_children: false
 
 >**MetaPiping** :
 
-* Implementation of the CODETI 2013 and 2023 Editions
+* Implementation of the CODETI 2013 and 2016 Editions
 * Finite Element Analysis (FEA) of piping components (straight pipes, elbows, reducers, equal tees, and branch connections) in accordance with RCC-M B 3200 – Pm + Pb linearized stress evaluation
 * Finite Element Analysis (FEA) of piping components (straight pipes, elbows, reducers, equal tees, and branch connections) in accordance with RCC-M B 3200 – detailed fatigue analysis
 * PCF import enhancements
