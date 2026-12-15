@@ -1,0 +1,45 @@
+name: Deploy Develop to Hostinger Preview
+
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code de la branche develop
+        uses: actions/checkout@v4
+
+      - name: Installer Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Compiler le site Jekyll et bloquer Google
+        run: |
+          gem install github-pages webrick
+          cat << 'EOF' > _config_preview.yml
+          url: "https://preview-documentation.metapiping.com"
+          baseurl: ""
+          plugins:
+            - jekyll-remote-theme
+          EOF
+          jekyll build --config _config.yml,_config_preview.yml --destination _site
+          printf "User-agent: *\nDisallow: /\n" > _site/robots.txt
+
+      - name: Envoyer les fichiers sur Hostinger via lftp
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get update && sudo apt-get install -y lftp
+          lftp -c "
+          set ftp:ssl-allow no;
+          set net:timeout 30;
+          set net:max-retries 3;
+          open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" $FTP_SERVER;
+          mirror -R --delete --verbose --exclude-glob .htaccess --exclude-glob .htpasswd ./_site/ /public_html/preview-documentation/
+          "
