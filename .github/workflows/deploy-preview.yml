@@ -29,13 +29,17 @@ jobs:
           jekyll build --config _config.yml,_config_preview.yml --destination _site
           printf "User-agent: *\nDisallow: /\n" > _site/robots.txt
 
-      - name: Envoyer les fichiers sur Hostinger via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftp
-          timeout: 60000
-          local-dir: ./_site/
-          server-dir: /public_html/preview-documentation/
+      - name: Envoyer les fichiers sur Hostinger via lftp
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          sudo apt-get update && sudo apt-get install -y lftp
+          lftp -c "
+          set ftp:ssl-allow no;
+          set net:timeout 30;
+          set net:max-retries 3;
+          open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" $FTP_SERVER;
+          mirror -R --delete --verbose --exclude-glob .htaccess --exclude-glob .htpasswd ./_site/ /public_html/preview-documentation/
+          "
