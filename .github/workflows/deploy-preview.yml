@@ -40,6 +40,7 @@ jobs:
           set ftp:ssl-allow no;
           set net:timeout 30;
           set net:max-retries 3;
+          set net:reconnect-interval-base 5;
           open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" $FTP_SERVER;
-          mirror -R --delete --ignore-time --parallel=5 --verbose --exclude-glob .htaccess --exclude-glob .htpasswd ./_site/ /public_html/preview-documentation/
+          mirror -R --delete --ignore-time --verbose --exclude-glob .htaccess --exclude-glob .htpasswd ./_site/ /public_html/preview-documentation/
           "
