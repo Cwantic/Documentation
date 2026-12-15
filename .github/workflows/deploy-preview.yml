@@ -20,7 +20,8 @@ jobs:
       - name: Compiler le site Jekyll et bloquer Google
         run: |
           gem install jekyll jekyll-remote-theme webrick
-          jekyll build --url "https://metapiping.com" --destination _site
+          echo 'url: "https://metapiping.com"' > _config_preview.yml
+          jekyll build --config _config.yml,_config_preview.yml --destination _site
           printf "User-agent: *\nDisallow: /\n" > _site/robots.txt
 
       - name: Envoyer les fichiers sur Hostinger via FTP
