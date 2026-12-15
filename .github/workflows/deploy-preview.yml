@@ -20,7 +20,7 @@ jobs:
       - name: Compiler le site Jekyll et bloquer Google
         run: |
           gem install github-pages webrick
-          echo 'url: "https://metapiping.com"' > _config_preview.yml
+          echo 'url: "https://preview-documentation.metapiping.com"' > _config_preview.yml
           jekyll build --config _config.yml,_config_preview.yml --destination _site
           printf "User-agent: *\nDisallow: /\n" > _site/robots.txt
 
