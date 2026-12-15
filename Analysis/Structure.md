@@ -214,6 +214,12 @@ For result type = **Ratio max**, check the **overstress** box to see the two col
 
 Or select directly an anchor to highlight the corresponding row.
 
+A small button [...] just before the node name shows the yield lines of the plate.
+
+![Image](../Images/Analysis33.png)
+
+![Image](../Images/Analysis34.png)
+
 The results are **code dependent**. The plates are verified according to the structure code (RCC-M, ASME, etc.) and the fasteners according to the anchor code (only EN-1992-4 in the current software version).
 
 > Plates are only checked for regular configurations with 2 or 4 fasteners in the current version of MetaStructure.

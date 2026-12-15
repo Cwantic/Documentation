@@ -90,7 +90,7 @@ The **Code_Aster** button is now available for a complete calculation.
 
 Click on the **Code_Aster** button to launch a detailed calculation (1):
 
-Colored results appears with a corresponding legend (2) .
+Colored results appears with a corresponding legend (2).
 
 ![Image](../../Images/FEAReducer8.png)
 

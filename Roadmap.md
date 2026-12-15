@@ -11,35 +11,53 @@ has_children: false
 
 ![Image](Images/Roadmap.jpg)
 
-## MetaPiping 2026.1 (Current release)
+## MetaPiping 2027 (Current release)
 
-[See the main features](https://documentation.metapiping.com/WhatsNew/2026_1.html)
+[See the main features](https://documentation.metapiping.com/WhatsNew/2027_0.html)
 
-## MetaPiping 2027
+## MetaPiping 2028
 
 ### *Expected date*
 
-* January 2027
+* November 2027
 
-### *Main features*
+<div style="border: 2px solid red; padding: 8px; border-radius: 6px;">
 
->**MetaPiping** :
+**New application: MetaSolid – Advanced FEA for Industrial Components**
 
-* Implementation of the CODETI 2013 and 2016 Editions
-* Finite Element Analysis (FEA) of piping components (straight pipes, elbows, reducers, equal tees, and branch connections) in accordance with RCC-M B 3200 – Pm + Pb linearized stress evaluation
-* Finite Element Analysis (FEA) of piping components (straight pipes, elbows, reducers, equal tees, and branch connections) in accordance with RCC-M B 3200 – detailed fatigue analysis
-* PCF import enhancements
-* PCF export
-* Requests from the user community
+</div>
 
->**MetaStructure** :
+>*MetaSolid brings advanced Finite Element Analysis (FEA) capabilities to industrial component engineering, combining powerful simulation tools, streamlined workflows, and seamless integration with the CWANTIC engineering ecosystem.*
 
-* ASME Section III, Division 1, Subsection NF editions 2015, 2017, 2019, 2021, 2023, and 2025
-* New weld design and verification options
-* Enhanced anchor base plate verification (under the rigid base plate assumption), including neutral axis and folding line visualization
-* Option for automatic generation of connection eccentricities
-* Python-driven finite element analysis of anchor base plates
-* Requests from the user community
+#### Unified Multi-Study Project Environment
+
+- **One unified project environment:** Centralize Piping, Structural, and 3D FEA Component studies within a single project, ensuring complete traceability and streamlined engineering workflows.
+- **Seamless model integration:** Transfer 3D geometry, materials, and load cases directly from **MetaPiping** and **MetaStructure** in just one click.
+- **Universal CAD compatibility:** Import standalone 3D components through standard **STEP and IGES** formats.
+
+#### Fast, Guided Pre-Processing & Material Libraries
+
+- **Comprehensive material libraries:** Instant access to built-in, industry-standard material catalogs, including temperature-dependent mechanical and thermal properties, with full support for custom material definitions.
+- **Intuitive simulation setup:** Easily define nonlinear contact interactions, thermal and mechanical loads, and boundary conditions.
+- **Advanced Stress Classification Line (SCL) tools:** Define stress classification lines and perform through-thickness stress linearization to evaluate membrane, bending, and peak stress components.
+
+#### Industrial-Grade Code_Aster Simulation
+
+- **Powerful FEA solver:** Powered by **Code_Aster**, MetaSolid provides access to advanced numerical simulation capabilities through a modern, user-friendly interface.
+- **Comprehensive analysis capabilities:** Perform linear and nonlinear static, thermal, thermo-mechanical, and elasto-plastic analyses.
+- **Advanced material and contact behavior:** Handle nonlinear material constitutive laws, plasticity, and contact interactions.
+
+#### Advanced Post-Processing & Automated Word Reporting
+
+- **Comprehensive result visualization:** Explore temperature distributions, displacements, stress tensors, equivalent stresses, plastic strains, and stress linearization results.
+- **Advanced engineering assessment:** Analyze critical stress distributions and evaluate structural integrity using dedicated post-processing tools.
+- **Automated Word Report Generator:** Generate fully customizable calculation reports using tailored `.docx` templates, automatically incorporating results tables, simulation screenshots, and engineering checks—saving hours of documentation work.
+
+#### Integrated Python Scripting & Automation
+
+- **Built-in Python environment:** Give calculation engineers direct access to Python scripting for advanced pre- and post-processing operations.
+- **Parametric simulation workflows:** Automate model generation, parameter variations, and batch calculations.
+- **Custom post-processing:** Extract specific numerical results, develop dedicated engineering assessment routines, and build custom automation workflows around the simulation engine.
 
 ## Disclaimer
 

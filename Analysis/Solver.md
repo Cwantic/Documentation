@@ -31,6 +31,7 @@ Supported codes :
 - ASME Section III Class 1, 2 & 3 Editions 2004 + A06, 2007, 2010, 2013, 2015, 2017, 2019, 2021, 2023, 2025
 - ANSI/ASME B31.1 Editions 1998, 2004, 2007, 2010, 2012, 2014, 2016, 2018, 2020 (with B31J SIFs), 2022, 2024
 - ANSI/ASME B31.3 Editions 2020 and 2022 (with B31J Ed. 2017 SIFs), 2024 (with B31J Ed. 2023 SIFs)
+- CODETI 2013 to 2016
 - RCC-M Class 1 & 2 Editions 2002, 2007, 2012, 2016, 2017, 2018, 2020, 2022
 - RCC-MRx Edition 2022
 - EDF Piping Code for Composite Materials, indice D and E

@@ -158,11 +158,9 @@ The assembly of a beam on another beam can be defined by welding :
 
 Press the **Edit** button and set the weld properties :
 
-![Image](../../../Images/Joint17.jpg)
+![Image](../../../Images/Joint18.jpg)
 
 Press **OK** to validate the welding and press **Modify** to validate the beam :
-
-![Image](../../../Images/Joint18.jpg)
 
 **Stiffnesses** :
 
@@ -177,17 +175,33 @@ Press **OK** to validate the welding and press **Modify** to validate the beam :
 
 See §1.2 for more information.
 
-**Weld** :
+**Double welding on flange** :
 
 ![Image](../../../Images/Joint19.jpg)
 
 | Property | Description | Unit Metric | Unit USA |
 | -------- | ---- | ---- | ---- |
-| Flange throat | Apothem of the bead | mm | in |
+| Flange throat | Apothem of the bead on flange | mm | in |
+| Web throat | Apothem of the bead on web | mm | in |
 
 ![Image](../../../Images/Joint20.jpg)
 
 ![Image](../../../Images/Joint21.jpg)
+
+**Single welding on flange** :
+
+![Image](../../../Images/Joint24.jpg)
+
+**Custom welding** :
+
+You can define the lengths of welding on flange and web and their positions on each side of the profile :
+
+![Image](../../../Images/Joint25.jpg)
+
+| Property | Description | Unit Metric | Unit USA |
+| -------- | ---- | ---- | ---- |
+| Flange length | Welding length on flange | mm | in |
+| Web length | Welding length on web | mm | in |
 
 Click on the **...** button to select a *Welding* material :
 

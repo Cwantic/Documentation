@@ -27,7 +27,11 @@ All projects share the same script that you can specify in this option.
 
 [See Info page for more information](https://documentation.metapiping.com/Python/Info.html).
 
-## 3. Help
+## 3. FEA
+
+During Finite element analysis of a tee, you can decide if the interior of the fillet surface is condidered as branch or run.
+
+## 4. Help
 
 Default value : https://documentation.metapiping.com
 
@@ -41,7 +45,7 @@ The **help** can be accessed via the upper right button :
 
 Depending on which screen you're on, clicking “Help” will bring up the correct section.
 
-## 4. Metal
+## 5. Metal
 
 **MetaL** is the name of the 3D model inside MetaPiping and also the file extension of the saved file.
 
@@ -51,7 +55,7 @@ You can specify here 2 values (integers):
 
 In the example, the nodes will start with name "10" then "20", "30", "40"...
 
-## 5. MetaPiping
+## 6. MetaPiping
 
 The application lets the user work with English units. In this case, it is also possible to specify to work with **imperial** notation.
 
@@ -61,7 +65,7 @@ You can also change the piping element colors and define the linked models and d
 
 ![Image](../Images/General2.jpg)
 
-## 6. PIPESTRESS
+## 7. PIPESTRESS
 
 For the users of PIPESTRESS that have installed the plugin, they can specify the path of the SOLVER (*PIPESTRESSW.exe* or *PIPESTRESS64W.exe*) and the HELP file (*PIPESTRESS.chm*).
 
@@ -70,18 +74,18 @@ You can also specify:
 - Rotation units
 - Inline of the restraints, DLCS and INDI
 
-## 7. Project
+## 8. Project
 
 You can specify the path of your favorite text editor for text report editing.
 
 If blank, MetaPiping uses **Windows NotePad**.
 
-## 8. Review
+## 9. Review
 
 You can define the size in pixel of the point for the **End conditions** screen (default = 10 pixels) :
 
 ![Image](../Images/Review15.jpg)
 
-## 9. Structure
+## 10. Structure
 
 You can specify the maximum distance (in meter) between a pipe node and a structure node during the **Node link** operation. MetaStructure will search structure nodes that are distant less than this value from the selected piping node.

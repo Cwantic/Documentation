@@ -16,9 +16,13 @@ After piping analysis, the bends can be examined.
 * Select a load case or mode (1).
 * Select the **stress** button (2).
 * Select either a bend in the 3D space or in the results table (3).
-* Click on the **Analysis** button (4).
+* Click on the **Analysis** buttons (4):
+
+![Image](../../Images/FEA0.png)
 
 The **selection mode** is automatically set to **Element** when clicking on **stress** button.
+
+
 
 ## 1. Template
 

@@ -1385,6 +1385,23 @@ Elements.Add(N1.Elements[0]) # Use Add instead of append with C# list !
 
 ### 5.9 Load
 
+#### 5.9.1 NewLoadcaseCommand
+
+Add a load case.
+
+```python
+# Python script
+from Cwantic.MetaPiping.Core import NewLoadcaseCommand, StaticCase
+
+...
+sc = StaticCase(-1, 100, "Forces", '2')
+
+cmd = NewLoadcaseCommand[StaticCase](model, sc, model.StaticCases, -1)
+...
+```
+
+[See the description of the object StaticCase](https://documentation.metapiping.com/Python/Classes/loadcase.html)
+
 TO DO...
 
 ### 5.10 Matrix

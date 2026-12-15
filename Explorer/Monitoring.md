@@ -7,15 +7,17 @@ parent: Explorer
 
 # Monitoring
 
-![Image](../Images/Configuration3.jpg)
+![Image](../Images/Monitoring2.png)
 
 Click on **Monitoring** button to access the control center.
 
-It actually shows 3 informations:
+It actually shows 3 kind of informations:
 
-* The current graphic card associated with the application
 * The current location of the executable
-* The current screen resolution : must be at least 1920 x 1080
+* The current graphic card associated with the application and current screen resolution : must be at least 1920 x 1080
+* The version of Windows, type of CPU, number of cores and available memory
+
+---
 
 >If your computer has 2 graphic cards, one for low energy application and one for high performance graphics, it is recommended to associate MetaPiping.exe with the last one. This can be done in the computer settings:
 

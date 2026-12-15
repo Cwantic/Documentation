@@ -24,9 +24,9 @@ In order to exploit the full power of the software, we recommend the following c
 
 The size and visual **scale** of the screen must be such that in **Monitoring** tab you see:
 
-    Screen resolution : 1920 x 1080
+    Screen resolution : 1920 x 1080 (or more)
 
-![Image](Images/Configuration3.jpg)
+![Image](Images/Monitoring2.png)
 
 # Rights requirements
 

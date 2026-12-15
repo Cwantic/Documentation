@@ -68,9 +68,17 @@ The first area contains 4 properties :
 * A3 : The total height of the assembly. Click on **v** button to modify.
 * A4 : The desired mesh size. Click on **v** button to **generate the meshing**.
 
-> If the **anchor plate** has a non-zero value for the **Tolerance** property of its fasteners, 2 other configurations will be added in the list representing extreme positions of fasteners.
+> If the **anchor plate** has a non-zero value for the **Tolerance** property of its fasteners, other configurations will be added in the list representing extreme positions of fasteners.
 
-![Image](../../Images/FEA9.jpg)
+Possible configuration for 4 fasteners:
+
+![Image](../../Images/FEA92.png)
+
+![Image](../../Images/FEA91.png)
+
+Possible configuration for 2 fasteners:
+
+![Image](../../Images/FEA93.png)
 
 Click [here](https://documentation.metapiping.com/Structure/Elements/Restraint.html#22-fastener-definition) for more information about the fastener definition.
 

@@ -8,7 +8,7 @@ has_children: true
 
 # Finite Element Analysis
 
-![Image](../../Images/FEA0.jpg)
+![Image](../../Images/FEA23.png)
 
 **MetaPiping/MetaStructure** proposes detailed **finite element analysis** of part of piping system or structure.
 
@@ -24,10 +24,26 @@ A report can finally be generated.
 
 ## 1. Analysis
 
-The **Finite Element Analysis** button is available at the end of the Analysis ribbon :
+The **Finite Element Analysis** buttons are available at the end of the Analysis ribbon (piping in this example):
 
-![Image](../../Images/FEA1.jpg)
+![Image](../../Images/FEA22.png)
 
-The button is only accessible for certain selected element.
+The buttons are only accessible for certain selected element.
 
-The possible analysis are listed in the menu.
+3 finite element analysis:
+
+* ElastoPlastic (piping and structure)
+* Pm+Pb (piping)
+* Fatigue (piping)
+
+### 1.1 ElastoPlastic analysis
+
+TO DO
+
+### 1.2 Pm+Pb analysis
+
+TO DO
+
+### 1.3 Fatigue analysis
+
+TO DO
