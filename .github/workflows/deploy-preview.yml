@@ -1,0 +1,33 @@
+name: Deploy Develop to Hostinger Preview
+
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code de la branche develop
+        uses: actions/checkout@v4
+
+      - name: Installer Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+
+      - name: Compiler le site Jekyll et bloquer Google
+        run: |
+          gem install jekyll jekyll-remote-theme webrick
+          jekyll build --url "https://metapiping.com" --destination _site
+          printf "User-agent: *\nDisallow: /\n" > _site/robots.txt
+
+      - name: Envoyer les fichiers sur Hostinger via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./_site/
+          server-dir: /preview-documentation/
