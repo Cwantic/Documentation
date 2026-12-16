@@ -49,6 +49,8 @@ Click OK to reload the analysis.
 
 ## 2. New analysis
 
+![Image](../../Images/FEA0.png)
+
 3 finite element analysis:
 
 * ElastoPlastic
@@ -267,7 +269,6 @@ The *Usage Factor Max* is calculated and located at one of the SCL.
 You can see an animation of the result by pressing the small **play** button.
 
 You can select the groups to be shown. Special group A, B, C and D let you hide quarter of the tee for a better view (4).
-
 
 ### 2.5 Report
 

@@ -16,7 +16,9 @@ After piping analysis, the reducers can be examined.
 * Select a load case or mode (1).
 * Select the **stress** button (2).
 * Select either a reducer in the 3D space or in the results table (3).
-* Click on the **Analysis** button (4).
+* Click on one of the **Analysis** buttons (4).
+
+![Image](../../Images/FEA0.png)
 
 The **selection mode** is automatically set to **Element** when clicking on **stress** button.
 
@@ -43,11 +45,19 @@ Click OK.
 
 ## 2. New analysis
 
+![Image](../../Images/FEA0.png)
+
+3 finite element analysis:
+
+* ElastoPlastic
+* Pm+Pb
+* Fatigue
+
 If you choose to create a **New analysis**, you have to define a name to the analysis (that doesn't already exist) :
 
 ![Image](../../Images/FEAReducer4.png)
 
-The **Finite Element Analysis Window** appears (3D brick template).
+The **Finite Element Analysis Window** appears (Ex. ElastoPlastic analysis).
 
 ![Image](../../Images/FEAReducer3.png)
 
@@ -96,7 +106,7 @@ Colored results appears with a corresponding legend (2).
 
 A result panel appears where the type of results can be choose and some informations are shown (3).
 
-Type of results :
+Type of results in *ElastoPlastic* analysis:
 
 | Property | Unit Metric | Unit USA | Remark |
 | -------- | ---- | ---- | ---- |
@@ -113,6 +123,42 @@ The **Static equilibrium** is also evaluated (value near 0 reaches the perfect e
     Static Equilibrium refers to the physical state in which a system is at rest and the net force acting 
     on it is null. It is a state in which all the forces acting on an object are balanced out and the 
     object is not found to be in motion to the relative plane.
+
+Type of results in *Pm+Pb* analysis:
+
+![Image](../../Images/FEATee40.png)
+
+| Property | Unit Metric | Unit USA | Remark |
+| -------- | ---- | ---- | ---- |
+| Groups | - | - | |
+| Displacements | mm | in | Use **Factor** to amplify the deformation |
+| Stresses | N/mm² | ksi | |
+| Iso-displacements | mm | in | Use **Factor** to amplify the deformation |
+| Iso-stresses | N/mm² | ksi | |
+
+The *Pm Max Ratio* and *Pm+Pb Max Ratio* are calculated and located at one of the SCL (Pm in red - Pm+Pb in green).
+
+You can open the **B3200** report by pressing the small *Folder* button that show the evaluation of **Pm** and **Pm+Pb** at each *Stress Classification Line*.
+
+Type of results in *Fatigue* analysis:
+
+![Image](../../Images/FEATee38.png)
+
+| Property | Unit Metric | Unit USA | Remark |
+| -------- | ---- | ---- | ---- |
+| Groups | - | - | |
+| Temperatures | °C | °C | |
+| Displacements | mm | in | Use **Factor** to amplify the deformation |
+| Stresses | N/mm² | ksi | |
+| Iso-Temperatures | °C | °C | |
+| Iso-displacements | mm | in | Use **Factor** to amplify the deformation |
+| Iso-stresses | N/mm² | ksi | |
+
+All result can be shown with a selected *Transient* and a selected *Time step*.
+
+The *Usage Factor Max* is calculated and located at one of the SCL.
+
+You can see an animation of the result by pressing the small **play** button.
 
 You can select the groups to be shown. Special group A, B, C and D let you hide quarter of the element for a better view (4).
 
