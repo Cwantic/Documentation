@@ -20,8 +20,9 @@ jobs:
       - name: Compiler le site Jekyll et bloquer Google
         run: |
           gem install github-pages webrick
-          cat << 'EOF' > _config_preview.yml
-          url: "https://preview-documentation.metapiping.com"
+          SITE_URL="https://preview-documentation.metapiping.com"
+          cat << EOF > _config_preview.yml
+          url: "$SITE_URL"
           baseurl: ""
           plugins:
             - jekyll-remote-theme
@@ -36,11 +37,12 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
         run: |
           sudo apt-get update && sudo apt-get install -y lftp
+          DOMAIN_NAME="metapiping.com"
+          DEST_DIR="/home/u940289405/domains/$DOMAIN_NAME/public_html/preview-documentation/"
           lftp -c "
-          set ftp:ssl-allow no;
+          set sftp:auto-confirm yes;
           set net:timeout 30;
           set net:max-retries 3;
-          set net:reconnect-interval-base 5;
-          open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" $FTP_SERVER;
-          mirror -R --delete --ignore-time --verbose --exclude-glob .htaccess --exclude-glob .htpasswd ./_site/ /public_html/preview-documentation/
+          open -u \"$FTP_USERNAME\",\"$FTP_PASSWORD\" -p 65002 sftp://$FTP_SERVER;
+          mirror -R --delete --ignore-time --verbose --exclude-glob .htaccess --exclude-glob .htpasswd ./_site/ $DEST_DIR
           "
