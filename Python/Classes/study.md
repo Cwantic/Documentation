@@ -556,14 +556,23 @@ example :
 from System.Collections.Generic import Dictionary
 
 options = Dictionary[str, str]()
-options["CONFIGURATION NAME"] = "Centered"
+options["CONFIGURATION NAME"] = "Configuration 0"
 options["HEIGHT"] = "0.5"
 options["MESH SIZE"] = "20"
 options["REPORT TEMPLATE"] = "Cwantic_FEA_AnchorPlate_template_SI.docx"
 options["REPORT TABLE"] = "Cwantic_tables_SI.docx"
 ```
 
-"CONFIGURATION NAME" can be "Centered", "External" or "Internal".
+"CONFIGURATION NAME" can be "Configuration 0", "Configuration 1", ... "Configuration x".
+
+Click [here](https://documentation.metapiping.com/Analysis/FEA/AnchorPlate.html#2-new-analysis) for more informations about all possible configurations.
+
+>The object anchorplate has a special function that return the list of all possible configurations
+
+```python
+# Python script
+configs = anchorplate.GetPossibleFEAConfigurations()
+```
 
 The **return** is a C# dictionary with all results :
 
@@ -589,7 +598,7 @@ The **return** is a C# dictionary with all results :
 
 Example :
 
-We want to solve all anchor plates of the model, with all static and combination loadcases and in all configurations (centered, external, internal). User has to enter the solution and a mesh size. The output (console) shows the max stress of all possible configurations.
+We want to solve all anchor plates of the model, with all static and combination loadcases and in all configurations. User has to enter the solution and a mesh size. The output (console) shows the max stress of all possible configurations.
 
 ![Image](../../Images/PythonStudy11.jpg) ![Image](../../Images/PythonStudy12.jpg)
 
@@ -607,27 +616,53 @@ if solution != None:
         meshsize = 20
     
     options = Dictionary[str, str]()
-    options["HEIGHT"] = "0.5"
+    options["CONFIGURATION NAME"] = "Configuration 0"
+    options["HEIGHT"] = "0.7"
     options["MESH SIZE"] = str(meshsize)
+    #options["REPORT TEMPLATE"] = "Cwantic_FEA_AnchorPlate_template_SI.docx"
+    #options["REPORT TABLE"] = "Cwantic_tables_SI.docx"
     
-    configs = ["Centered", "External", "Internal"]
-
     log = []
+    maxnode = ""
+    maxstress = -999999
+    maxloadcase = 0
+    maxconfig = ""
     metal = solution.getMetal()
-    for config in configs:
-        options["CONFIGURATION NAME"] = config
-        for restraint in metal.Restraints:
-            if isinstance(restraint, AnchorPlate):
+    for restraint in metal.Restraints:
+        if isinstance(restraint, AnchorPlate):
+            log.append("Node " + restraint.Node.Name)
+            anchorplate = restraint
+            configs = anchorplate.GetPossibleFEAConfigurations()
+            for config in configs:
+                log.append("   " + config)
+                options["CONFIGURATION NAME"] = config
                 # StaticCases
                 for loadcase in metal.StaticCases:
-                    analyseName = "AnchorPlate_" + config + "_" + restraint.Node.Name + "_Load_" + str(loadcase.Number)
-                    res = study.analyseStructureAnchorPlate(analyseName, solution, restraint.Node.Name, loadcase.Number, "anchorplate", options, False)
-                    log.append(analyseName + " : Stress max = " + res["STRESS MAX"] + " MPa")
+                    log.append("      Loadcase " + str(loadcase.Number))
+                    analyseName = "AnchorPlate_" + config + "_" + restraint.Node.Name + "_Load" + str(loadcase.Number)
+                    res = study.analyseStructureAnchorPlate(analyseName, solution, restraint.Node.Name, loadcase.Number, False, options, True)
+                    stress = float(res["STRESS MAX"])
+                    log.append("         Stress max = " + res["STRESS MAX"] + " MPa")
+                    if stress > maxstress:
+                        maxstress = stress
+                        maxconfig = config
+                        maxloadcase = loadcase.Number
+                        maxnode = restraint.Node.Name
                 # CombiCases
                 for loadcase in metal.CombiCases:
-                    analyseName = "AnchorPlate_" + config + "_" + restraint.Node.Name + "_Load_" + str(loadcase.Number)
-                    res = study.analyseStructureAnchorPlate(analyseName, solution, restraint.Node.Name, loadcase.Number, "anchorplate", options, False)
-                    log.append(analyseName + " : Stress max = " + res["STRESS MAX"] + " MPa")
+                    log.append("      Loadcase " + str(loadcase.Number))
+                    analyseName = "AnchorPlate_" + config + "_" + restraint.Node.Name + "_Load" + str(loadcase.Number)
+                    res = study.analyseStructureAnchorPlate(analyseName, solution, restraint.Node.Name, loadcase.Number, False, options, True)
+                    stress = float(res["STRESS MAX"])
+                    log.append("         Stress max = " + res["STRESS MAX"] + " MPa")
+                    if stress > maxstress:
+                        maxstress = stress
+                        maxconfig = config
+                        maxloadcase = loadcase.Number
+                        maxnode = restraint.Node.Name
+    log.append("")
+    log.append("MAX at node = " + maxnode + " with " + maxconfig)
+    log.append("for loadcase " + str(maxloadcase) + " : Stress max = " + str(maxstress) + " MPa")
     study.Outputs[0] = "\n".join(log)
 else:
     study.Outputs[0] = "No SOLUTION"
